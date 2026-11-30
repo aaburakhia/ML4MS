@@ -11,7 +11,7 @@ title: Home
 ### 🔭 The Mission
 The gap between **Academic AI** (finding new crystals) and **Industrial Engineering** (Asset Integrity) is too wide.
 
-**ML4MS** is a knowledge initiative dedicated to scouting emerging technologies and critiquing their viability for safety-critical operations. We move beyond "Chatbots" to build **Engineering Agents** that respect physics, adhere to global standards (NACE, API, ASTM), and operate with zero-trust architecture.
+**ML4MS** is a knowledge initiative dedicated to scouting emerging technologies and critiquing their viability for safety-critical operations. It reviews emerging AI methods for materials and asset-integrity work and tests ideas in small prototypes.
 
 ---
 
