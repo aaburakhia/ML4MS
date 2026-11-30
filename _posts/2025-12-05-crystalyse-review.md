@@ -15,7 +15,7 @@ categories: [Asset Integrity, AI, Sour Service]
 ## Executive Summary
 The adoption of Generative AI in the heavy industries (Oil & Gas, Petrochemicals, Manufacturing) has been stalled by a single, fatal flaw: **Trust**. While Large Language Models (LLMs) excel at summarizing text, they notoriously "hallucinate" numerical data. In software development, a hallucinated line of code causes a syntax error. In Materials Engineering, a hallucinated yield strength or chemical composition causes catastrophic containment failure.
 
-This article reviews the 2025 breakthrough paper **"Crystalyse"** (Imperial College London), which proposes a cryptographic "Render Gate" to solve this problem. To validate its industrial viability, I developed and deployed a prototype **NACE Compliance Agent** that utilizes this architecture to verify materials for Sour Service ($H_2S$) environments without human intervention.
+This article reviews the 2025 breakthrough paper **"Crystalyse"** (Imperial College London), which proposes a cryptographic "Render Gate" to solve this problem. To test the idea in practice, I built a prototype **NACE Compliance Agent** that looks up a material, estimates PREN from its chemical formula, and keeps an engineer in the loop to confirm the inputs.
 
 ---
 
@@ -63,19 +63,19 @@ The agent follows a strict **3-Layer Safety Protocol**:
 #### Layer 1: The Trusted Knowledge Layer (RAG)
 In a real enterprise, we do not want AI to be creative; we want it to be compliant.
 *   When a user searches for *"Inconel 625"*, the Agent **first** queries an internal CSV database (simulating an ERP or SAP system).
-*   If the material exists in the approved vendor list, it retrieves the *exact* chemistry from the Mill Test Report (MTR).
-*   **Benefit:** Zero hallucination risk for known materials.
+*   If the material is in a small demo CSV, the app uses that chemistry. In a real setting this would be replaced by an approved database such as an ERP or mill test records.
+*   **Benefit:** Known materials use stored chemistry instead of a model guess.
 
 #### Layer 2: The Deterministic Physics Layer
 If the material is unknown (e.g., a new trade name like "Super Duplex 32750"), the Agent switches to **Discovery Mode**:
 *   It uses an LLM to *estimate* the chemical formula but flags it as "Low Confidence."
 *   Crucially, it does not guess the PREN. It passes the chemical string to **Pymatgen** (Python Materials Genomics), a quantum mechanics library.
-*   Pymatgen calculates the atomic weights and executes the NACE formula mathematically.
+*   Pymatgen converts the formula to weight fractions and the app calculates PREN.
 
 #### Layer 3: The Render Gate (Digital MTR)
 Every calculation result is hashed using SHA-256.
-*   The User Interface (Streamlit) checks this hash before rendering the result.
-*   If the data payload has been altered by the LLM during the summary generation, the hash will fail, and the UI will show a **"Security Alert"** instead of the data.
+*   The app attaches a short SHA-256 hash and timestamp to each result as a record of what was calculated.
+*   A full Render Gate that verifies provenance before display, as the Crystalyse paper proposes, is a next step.
 
 ---
 
@@ -100,7 +100,7 @@ I subjected the agent to a "Red Team" stress test to see if I could force it to 
 ---
 
 ## 5. The Strategic Roadmap for Heavy Industry
-This experiment proves that "Agentic AI" is ready for deployment in heavy industry, provided we abandon the "Chatbot" model.
+This experiment shows one way to keep calculations deterministic and auditable. It is a prototype, not a deployed system.
 
 For EPCs (Engineering, Procurement, Construction) and Operators looking to adopt this, here is the roadmap:
 
