@@ -46,14 +46,6 @@ Moving beyond traditional Finite Element Analysis (FEA). Exploring how neural ne
 Automating the analysis of SEM (Scanning Electron Microscopy) and metallography images.
 
 ---
-
-### 📡 Automated Intelligence Pipeline
-*Behind the scenes of ML4MS*
-
-To keep this initiative current, I maintain an automated **n8n data pipeline** that scans pre-print servers (arXiv) and major journals daily. It uses Natural Language Processing to filter noise and surface high-impact research.
-
----
-
 ### 👤 About the Editor
 **Ahmed Aburakhia**
 *Senior Materials & Project Engineer*
