@@ -9,7 +9,7 @@ categories: [Benchmarks, Fundamentals, Strategy]
 
 Why the least glamorous corner of machine learning, shared tests and leaderboards, is the reason we can finally trust the numbers.
 
-By Ahmed Aburakhia | Mechanical and Materials Engineer
+By Ahmed Aburakhia \| Mechanical and Materials Engineer
 
 ## The Question Every Engineer Should Ask
 
